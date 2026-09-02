@@ -67,7 +67,7 @@ The main interface gives you access to four core tools:
 - **Settings:** (Advanced) Opens options to configure scanning filters, ignore patterns, and folder exclusions.
 
 ### Understanding the Keep List (IMPORTANT)
-Static analysis cannot detect every way a file is used in Godot. Assets will show up as "unused" if they are:
+Static analysis cannot detect every way a file is used in Godot. Assets might show up as "unused" if they are:
 - Defined in Project Settings: Main startup scene, application icons, custom splash screens, etc.
 - Loaded dynamically at runtime: Files accessed via string paths in load(), preload(), etc.
 
