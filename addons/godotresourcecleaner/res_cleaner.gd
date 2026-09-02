@@ -15,7 +15,7 @@ func _enter_tree() -> void:
 	button.tooltip_text = "Open Godot Resource Cleaner"
 	button.pressed.connect(_on_button_pressed)
 	add_control_to_container(CONTAINER_TOOLBAR, button)
-
+	
 	# Load and attach window
 	window = WINDOW.instantiate()
 	window.visible = false
@@ -29,4 +29,6 @@ func _exit_tree() -> void:
 	# Clean up plugin
 	remove_control_from_container(CONTAINER_TOOLBAR, button)
 	button.queue_free()
+	if window and window.has_method("cancel_active_scan"):
+		window.cancel_active_scan()
 	window.queue_free()

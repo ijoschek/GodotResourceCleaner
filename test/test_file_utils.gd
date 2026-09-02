@@ -124,7 +124,7 @@ static func test_scan_comparison() -> void:
 	assert(single_threaded_results.size() == multi_threaded_results.size(), 
 		"Both methods should find the same number of files")
 	
-	# Create sets for comparison (files might be in different order)
+	# Create sets for comparison
 	var single_paths_comp = {}
 	var multi_paths_comp = {}
 	
@@ -155,28 +155,20 @@ static func test_progress_reporting() -> void:
 	var progress_updates := []
 	var instance = FileUtils.get_instance()
 	
-	# Connect to progress signal
 	var progress_callback = func(current: int, total: int, message: String):
 		progress_updates.append({"current": current, "total": total, "message": message})
 		print("Progress: %d/%d - %s" % [current, total, message])
 	
 	instance.progress_updated.connect(progress_callback)
 	
-	# Run a scan to test progress reporting
 	print("Testing progress updates with single-threaded scan...")
 	FileUtils.scan_res_single_threaded(false, [], [".godot", "addons"], [".import"], [], [], false, [], [])
 	
-	# Disconnect the callback
 	instance.progress_updated.disconnect(progress_callback)
-	
-	# Verify we got progress updates
 	assert(progress_updates.size() > 0, "Should have received progress updates")
-	
-	# Verify progress goes from 0 to 100
 	assert(progress_updates[0].current == 0, "First progress should start at 0")
 	assert(progress_updates[-1].current == 100, "Last progress should end at 100")
 	
-	# Verify progress is monotonic (always increases)
 	for i in range(1, progress_updates.size()):
 		assert(progress_updates[i].current >= progress_updates[i-1].current, 
 			"Progress should be monotonic: %d >= %d" % [progress_updates[i].current, progress_updates[i-1].current])
@@ -190,7 +182,6 @@ static func _format_elapsed_ms(elapsed_ms: int) -> String:
 	else:
 		return "%.2f s" % (elapsed_ms / 1000.0)
 
-# Utility to run tests from the editor
 static func run_tests_in_editor() -> void:
 	if Engine.is_editor_hint():
 		run_all_tests()

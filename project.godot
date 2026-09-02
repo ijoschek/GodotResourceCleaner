@@ -11,6 +11,7 @@ config_version=5
 [ResCleaner]
 
 data/use_multithreading=true
+data/keep_list=Array[String](["res://icon.svg"])
 
 [animation]
 
@@ -20,7 +21,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Godot Recource Cleaner"
 config/version="v0.7.1"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [editor_plugins]

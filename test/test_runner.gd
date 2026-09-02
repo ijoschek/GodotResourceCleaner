@@ -11,19 +11,14 @@ func _ready():
 	pressed.connect(_on_pressed)
 
 func _on_pressed():
-	if not test_script:
-		return
-		
-	var separator = ""
-	for i in range(50):
-		separator += "="
+	if not test_script: return
+	
+	var separator = "=".repeat(50)
+	
 	print("\n" + separator)
 	print("RUNNING FILEUTILS TESTS")
 	print(separator)
 	
-	if test_script:
-		test_script.run_all_tests()
-	else:
-		print("Could not load test script!")
-		
+	test_script.run_all_tests()
+	
 	print(separator)

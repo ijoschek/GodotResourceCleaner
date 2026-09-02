@@ -10,20 +10,21 @@
 **Godot Resource Cleaner is a simple but powerful add-on that helps you keep your project and export builds neat and lightweight.**
 
 ## What it does:
-Over time, projects accumulate unused assets. Resource Cleaner helps you identify and remove these leftovers so your project stays lean and efficient.
+Over time, projects accumulate unused assets and clutter. Resource Cleaner scans your project at the file system level. This allos it to detect not just unused Godot resources, but also non-imported files (like `.aseprite, .psd, .blend`, etc.).
 
 ![Screenshot](images/screen.png)
 
-## With Resource Cleaner, you can:
+## Key Features:
 
-- Scan your project for unused resources and orphaned files or folders.
-- Add files you definitely don’t want to delete to the Keep List.
-- Delete unnecessary files in bulk.
-- Use filters to narrow down your search.
+- System-Level Scanning: Detects files directly on disk (including non-imported files).
+- Find Orphaned Files: Identify unused resources, empty folders, and leftover project clutter.
+- Keep List Protection: Add files to a persistent Keep List to prevent accidental deletion.
+- Bulk Cleanup: Select and delete unnecessary files in bulk from within the editor.
+- Custom Filters: Narrow down your scan using precise file, extension, and folder filters.
 
-## Why it’s useful:
+## Why it's useful:
 
-A clean project means less storage usage, smaller exports, faster loading times, and fewer headaches when collaborating or using version control.
+A clean project means less storage usage, smaller exports and faster loading times. By scanning on a file system basis, Resource Cleaner ensures your entire project repository stays lean.
 
 ## Installation:
 
@@ -48,11 +49,29 @@ A clean project means less storage usage, smaller exports, faster loading times,
 
 ## Usage:
 
-- After enabling the plugin, open Godot Resource Cleaner from the top-right corner of the editor.
-- Once opened, you can start scanning your project for unused assets, add files to the Keep List, and clean your project efficiently.
-
+After enabling the plugin, open Godot Resource Cleaner from the top-right corner of the editor.
 
 ![Usage](images/usage.png)
+
+### Interface & Key Operations
+
+![Main](images/main.png)
+
+The main interface gives you access to four core tools:
+
+- **Scan:** Runs a complete scan of your project directory. Once finished, it lists all detected resources and files without active dependencies. Select one or multiple items, then choose to either:
+  - **Add to Keep List** (bottom-left): Excludes selected files from future scans.
+  - **Delete** (bottom-right): Removes selected files from disk.
+- **Keep List:** Opens the Keep List manager to view or remove protected files.
+- **Clean:** Opens a pop-up to remove orphaned `.import` and `.uid` files, as well as empty directories.
+- **Settings:** (Advanced) Opens options to configure scanning filters, ignore patterns, and folder exclusions.
+
+### Understanding the Keep List (IMPORTANT)
+Static analysis cannot detect every way a file is used in Godot. Assets will show up as "unused" if they are:
+- Defined in Project Settings: Main startup scene, application icons, custom splash screens, etc.
+- Loaded dynamically at runtime: Files accessed via string paths in load(), preload(), etc.
+
+Always review scan results carefully and add your core runtime assets, main scenes, and project settings to the Keep List.
 
 ## Godot 3.x Support
 
